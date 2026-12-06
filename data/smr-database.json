@@ -1,0 +1,29 @@
+{
+  "syncVersion": 1,
+  "users": [],
+  "residents": [],
+  "categories": [
+    {
+      "kategori_id": "KAT-KEAMANAN",
+      "nama": "Iuran Keamanan",
+      "nominal_default": 100000,
+      "aktif": true
+    },
+    {
+      "kategori_id": "KAT-KEBERSIHAN",
+      "nama": "Iuran Kebersihan",
+      "nominal_default": 50000,
+      "aktif": true
+    },
+    {
+      "kategori_id": "KAT-KAS",
+      "nama": "Kas Lingkungan",
+      "nominal_default": 30000,
+      "aktif": true
+    }
+  ],
+  "invoices": [],
+  "payments": [],
+  "expenses": [],
+  "auditLogs": []
+}
