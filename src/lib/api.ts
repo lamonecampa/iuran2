@@ -6,6 +6,9 @@ import type {
   SyncStatusResponse,
 } from '../types/smr';
 
+// Set VITE_API_BASE_URL to the deployed Express backend origin in GitHub Actions.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '');
+
 let inMemoryToken = '';
 
 export function setAuthToken(token: string) {
@@ -28,7 +31,7 @@ async function apiFetch<T>(url: string, options: RequestInit = {}): Promise<T> {
   if (inMemoryToken) {
     headers.set('Authorization', `Bearer ${inMemoryToken}`);
   }
-  const response = await fetch(url, { ...options, headers });
+  const response = await fetch(`${API_BASE_URL}${url}`, { ...options, headers });
   const data = await response.json().catch(() => ({ ok: false, error: 'Respons server tidak valid.' }));
   if (!response.ok || !data.ok) {
     throw new Error(data.error || `Permintaan gagal (${response.status}).`);
