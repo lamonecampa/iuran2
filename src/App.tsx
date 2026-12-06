@@ -29,7 +29,8 @@ export default function App() {
   }, [refreshSyncStatus]);
 
   useEffect(() => {
-    const es = new EventSource('/api/events');
+    const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '');
+    const es = new EventSource(`${apiBaseUrl}/api/events`);
     es.onmessage = (event) => {
       try {
         const msg = JSON.parse(event.data);
